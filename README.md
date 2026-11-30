@@ -10,6 +10,20 @@ Buka `index.html`, cari objek `CONFIG` di bagian `<script>`, lalu ubah nama, tan
 - **Nama tamu / kirim undangan**: buka `/kirim` (mis. `https://sifayoga.web.id/kirim`), tempel daftar tamu (satu per baris, nomor WA opsional setelah koma), lalu tekan **Kirim WA** per tamu. Link berbentuk `/?to=Nama+Tamu`; nama tampil di sampul dan otomatis terisi di form ucapan.
 - **Ucapan untuk semua tamu**: tanpa backend, ucapan hanya tersimpan di browser tamu itu sendiri. Pasang `apps-script.gs` di Google Sheets (langkah ada di bagian atas file itu), lalu isi `rsvpEndpoint` dengan Web app URL-nya. Ucapan bisa dihapus dengan menghapus barisnya di Sheet.
 
+## Integrasi Buku Tamu Lembar Kabar
+
+Dengan blok `guestbook` di `CONFIG` (dalam `index.html`), ucapan dan RSVP tersimpan di buku tamu acara (Supabase), sehingga semua tamu melihat daftar yang sama, mempelai bisa memoderasi dan mengekspornya, dan tamu yang datang bisa check-in di kiosk dengan QR. Blok ini menggantikan `rsvpEndpoint`; bila dikosongkan, perilaku lama (Google Apps Script atau penyimpanan di perangkat) tidak berubah.
+
+```js
+guestbook: { url: "https://PROYEK.supabase.co", anonKey: "ANON_KEY", slug: "sifa-yoga", appUrl: "https://bukutamu.lembarkabar.web.id" },
+```
+
+Salin nilainya dari dasbor buku tamu, **Pengaturan > Integrasi undangan**. `slug` wajib diisi. Acara perlu fitur `embed` (dan `rsvp` untuk konfirmasi kehadiran). `anonKey` adalah kunci publik Supabase yang memang boleh tampil di halaman. Isi `appUrl` agar QR memuat tautan `/<slug>/u/<kode>`.
+
+- **Tautan personal**: bila `?to=` berbentuk kode tamu (6 atau 8 karakter; tab *QR undangan* di dasbor), sampul menyapa tamu dengan namanya, nama terisi otomatis, pilihan jumlah tamu dibatasi jatahnya, ucapan ditautkan ke kodenya, dan muncul kartu **check-in** berisi QR (hanya bila paket acara menyertakan QR). Kode tak dikenal dan nama biasa disapa seperti biasa.
+- Di mode ini ucapan wajib diisi, tidak ada pilihan "ragu" (buku tamu hanya mengenal hadir atau tidak hadir), dan daftar menampilkan 200 ucapan terbaru yang menyegarkan diri tiap 60 detik. Bila acara belum mulai, sudah selesai, diarsipkan, atau fiturnya mati, formulir diganti kalimat singkat.
+- Halaman harus dibuka lewat `http(s)` (bukan `file://`). Folder `vendor/` (`guestbook-client.js`, `qrcode.mjs`) harus ikut di-deploy; isinya salinan tanpa perubahan, jangan diedit.
+
 ## Hosting
 Aktifkan GitHub Pages (Settings → Pages → Deploy from branch) atau upload ke Netlify/Vercel. Tidak perlu proses build.
 
