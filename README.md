@@ -36,3 +36,14 @@ python tools/buat_link_tamu.py template "Template Daftar Tamu.xlsx"
 python tools/buat_link_tamu.py proses "Daftar Tamu (terisi).xlsx" "Link Tamu.xlsx"
 ```
 Domain undangan diatur di `DOMAIN` di dalam skrip. File Excel berisi data tamu sebaiknya tidak di-commit.
+
+## Layar Ucapan Bertema (`C:/Program Files/Git/layar/`)
+
+Layar proyektor untuk hari acara, bertema Merah Delima (hitam dengan bulan merah, Bodoni dan tulisan tangan krem). Mesinnya dipakai bersama dari buku tamu Lembar Kabar (`vendor/guestbook-layar.js`); tampilannya ada di `layar/`.
+
+- Alamat: `C:/Program Files/Git/layar/`. Membaca blok `guestbook` di blok `CONFIG` di `index.html` yang sama dengan undangan. Acara perlu fitur **Layar ucapan** (`layar`) menyala.
+- Dua tampilan: `spotlight` (satu ucapan besar, bawaan) dan `wall` (dinding 3x3 ucapan terbaru). Pilih lewat `?mode=wall` atau `?wall`. Papan ketik: `F` layar penuh, `M` ganti tampilan, `Spasi` ucapan berikutnya.
+- Pratinjau tanpa server: `C:/Program Files/Git/layar/?demo` memutar umpan contoh. Tanpa blok `guestbook`, layar juga masuk mode demo. Alamat menerima `?poll=` dan `?dwell=` (milidetik).
+- Pasang di dasbor buku tamu: **Pengaturan > Alamat layar ucapan bertema** isi `https://DOMAIN-UNDANGANC:/Program Files/Git/layar/`. Tombol "Layar ucapan" di tab Ringkasan lalu membuka layar ini.
+- `vendor/guestbook-layar.js` (dan `.d.ts`) adalah salinan byte-identik dari `public/embed/` repo `lembar-digital-guestbook` (commit `f42b24a`); jangan diedit, timpa bila mesin diperbarui.
+- Layar membaca konfigurasinya langsung dari blok `const CONFIG = { ... };` di `index.html` (lewat `fetch`), jadi blok `guestbook` cukup diisi sekali dan nama, urutan mempelai, serta tanggal ikut undangan. Jangan menghapus penanda `const CONFIG = {` dan penutup `};` di barisnya sendiri.
