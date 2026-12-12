@@ -479,6 +479,7 @@ form select { width: 100%; border: 1px solid var(--field-line); border-radius: 1
 .ci-text p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--cream-mute); }
 @media (max-width: 359px) { .checkin { flex-direction: column; text-align: center; } }
 </style>
+  <script src="./music-credit.js"></script>
 </head>
 <body class="locked">
 
@@ -700,8 +701,8 @@ const CONFIG = {
     { src: "img/siluet-2.jpg", pos: "50% 40%", wide: true }
   ],
   // Musik: taruh file mp3 di folder audio/ dengan nama ini. Jika file tidak ada, tombol musik otomatis disembunyikan.
-  music: "audio/jatuh-suka.mp3",
-  musicTitle: "Jatuh Suka — Tulus",
+  music: "goldberg.mp3",
+  musicTitle: "Goldberg Variations, BWV 988 - Aria",
 
   // Opsional: URL Web App Google Apps Script (lihat apps-script.gs) agar ucapan tersimpan
   // untuk semua tamu. Kosong = ucapan hanya tersimpan di browser tamu itu sendiri.
@@ -1059,7 +1060,7 @@ renderWishes();
 
 /* ---- music ---- */
 const audio = $("#audio"), mBtn = $("#music");
-if (CONFIG.music) { audio.src = CONFIG.music; audio.preload = "auto"; }
+if (CONFIG.music) { audio.addEventListener('playing', () => window.showMusicCredit(mBtn, audio.src)); audio.src = CONFIG.music; audio.preload = "auto"; }
 // Hide the music button when the file is missing or cannot be played.
 audio.addEventListener("error", () => { mBtn.hidden = true; setPlaying(false); });
 // Fade the music in/out instead of starting or stopping abruptly.
